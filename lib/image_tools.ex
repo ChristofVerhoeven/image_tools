@@ -5,31 +5,41 @@ defmodule ImageTools do
   Documentation for `ImageTools`.
   """
 
-  @spec resize(String.t(), non_neg_integer()) ::
-  {:ok, String.t()} | {:error, String.t()}
+  @spec resize(String.t(), non_neg_integer()) :: {:ok, String.t()} | {:error, String.t()}
   def resize(path, max_pixel_width) do
-    {:ok, _resize_image(path, max_pixel_width)}
+    case _resize_image(path, max_pixel_width) do
+      {:error, error} -> {:error, error}
+      result -> {:ok, result}
+    end
   end
 
-  @spec rotate(String.t()) ::
-  {:ok, String.t()} | {:error, String.t()}
+  @spec rotate(String.t()) :: {:ok, String.t()} | {:error, String.t()}
   def rotate(path) do
     rotate_right(path)
   end
-  @spec rotate_right(String.t()) ::
-          {:ok, String.t()} | {:error, String.t()}
+
+  @spec rotate_right(String.t()) :: {:ok, String.t()} | {:error, String.t()}
   def rotate_right(path) do
-    {:ok, _rotate_image(path, "right")}
+    case _rotate_image(path, "right") do
+      {:error, error} -> {:error, error}
+      result -> {:ok, result}
+    end
   end
-  @spec rotate_left(String.t()) ::
-          {:ok, String.t()} | {:error, String.t()}
+
+  @spec rotate_left(String.t()) :: {:ok, String.t()} | {:error, String.t()}
   def rotate_left(path) do
-    {:ok, _rotate_image(path, "left")}
+    case _rotate_image(path, "left") do
+      {:error, error} -> {:error, error}
+      result -> {:ok, result}
+    end
   end
-  @spec flip(String.t()) ::
-          {:ok, String.t()} | {:error, String.t()}
+
+  @spec flip(String.t()) :: {:ok, String.t()} | {:error, String.t()}
   def flip(path) do
-    {:ok, _rotate_image(path, "flip")}
+    case _rotate_image(path, "flip") do
+      {:error, error} -> {:error, error}
+      result -> {:ok, result}
+    end
   end
 
   @spec create_thumbnail(binary(), non_neg_integer(), non_neg_integer()) ::
@@ -113,6 +123,7 @@ defmodule ImageTools do
   def _rotate_image(_path, _direction) do
     :erlang.nif_error(:nif_not_loaded)
   end
+
   @spec _resize_image(String.t(), non_neg_integer()) ::
           {:ok, String.t()} | {:error, String.t()}
   def _resize_image(_path, _max_pixel_width) do
