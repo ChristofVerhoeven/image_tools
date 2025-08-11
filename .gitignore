@@ -24,3 +24,6 @@ image_tools-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+
+# Compiled Rust code
+/priv/native/*.so
